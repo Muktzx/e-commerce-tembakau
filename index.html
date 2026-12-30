@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="SW Harum - toko tembakau Dewa Bacco, varian aneka rasa, dan paket tingwe siap jual." />
+    <title>SW Harum | Tingwe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="SW Harum beranda">
+        <span class="brand-mark">SW</span>
+        <span>
+          <strong>SW Harum</strong>
+          <small>Toko Tembakau & Tingwe</small>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="#home">Beranda</a>
+        <a href="https://www.instagram.com/berkah_sw_harum?igsh=MTJjZ3NtaHNoenYycg%3D%3D" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="products.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="login.html">Login</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Mode Hangat</button>
+        <button class="primary-btn" id="scrollToProducts" type="button">Lihat Produk</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero section" id="home">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Tembakau legal. Kemasan rapi. Rasa kekinian.</span>
+          <h1>SW Harum untuk produk Tingwe.</h1>
+          <p>
+            Kami menampilkan produk tembakau dan alat tingwe yang sudah tersedia, lalu mengemas katalog
+            satuan yang lebih praktis untuk customer. Fokus kami adalah  varian
+            aneka rasa, dan pengalaman belanja yang mudah di toko fisik maupun online.
+          </p>
+          <div class="hero-cta">
+            <a class="primary-btn" href="#products">Belanja Sekarang</a>
+            <a class="secondary-btn" href="#checkout">Checkout Cepat</a>
+          </div>
+          <div class="hero-stats">
+            <article>
+              <strong>7</strong>
+              <span>Produk aktif</span>
+            </article>
+            <article>
+              <strong>100%</strong>
+              <span>Fokus legal & resmi</span>
+            </article>
+            <article>
+              <strong>24/7</strong>
+              <span>Order online</span>
+            </article>
+          </div>
+        </div>
+
+        <div class="hero-panel reveal">
+          <div class="feature-card feature-card-main">
+            <span>Produk unggulan</span>
+            <h2>Dewa Bacco Kretek</h2>
+            <p>Brand utama dengan harga satuan Rp13.000 dan pilihan rasa yang bisa dipilih pelanggan.</p>
+            <div class="mini-tags">
+              <span>Mild</span>
+              <span>Bold</span>
+              <span>Samtek</span>
+              <span>Aple</span>
+            </div>
+          </div>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h3>Warung Fisik</h3>
+              <p>Siap melayani pembelian langsung di toko.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Marketplace</h3>
+              <p>Promosi di media sosial pribadi dan toko.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Order Cepat</h3>
+              <p>Keranjang, suka, dan checkout aktif.</p>
+            </div>
+            <div class="feature-card">
+              <h3>Katalog Jelas</h3>
+              <p>Foto, rasa, harga, dan status stok mudah dibaca.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section about reveal" id="about">
+        <div class="section-heading">
+          <span class="eyebrow">Tentang SW Harum</span>
+          <h2>Model bisnis yang dekat dengan komunitas pelanggan.</h2>
+        </div>
+        <div class="about-grid">
+          <article>
+            <h3>Rantai pasok aman</h3>
+            <p>
+              Kami menampilkan stok yang sudah ada, lalu menjual kembali dalam ukuran
+              satuan yang lebih mudah dijangkau pelanggan.
+            </p>
+          </article>
+          <article>
+            <h3>Fokus tingwe</h3>
+            <p>
+              Trend utama kami adalah tingwe atau nglinting dewe, dengan paket komplit siap pakai
+              untuk pemula maupun penikmat lama.
+            </p>
+          </article>
+          <article>
+            <h3>Varian aroma modern</h3>
+            <p>
+              Pilihan rasa Mild, Bold, Samtek, Double Click, Apple, dibuat untuk menarik
+              anak muda sekaligus tetap relevan untuk pasar dewasa.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section catalog" id="products">
+        <div class="section-heading compact">
+          <span class="eyebrow">Katalog Produk</span>
+          <h2>Produk tembakau yang bisa dicari, disukai, dan dimasukkan ke keranjang.</h2>
+        </div>
+
+        <div class="toolbar reveal">
+          <label class="searchbox" aria-label="Cari produk">
+            <span>🔎</span>
+            <input id="searchInput" type="search" placeholder="Cari rasa, paket, atau aksesoris..." />
+          </label>
+          <div class="filter-pills" id="categoryFilters"></div>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="sidebar reveal">
+            <h3>Kenapa pilih SW Harum?</h3>
+            <ul>
+              <li>Produk sudah sesuai dengan stok yang tersedia.</li>
+              <li>Harga bisa terjangkau.</li>
+              <li>Keranjang, wishlist, dan checkout untuk pesanan mu.</li>
+              <li>Cocok untuk toko fisik dan promosi online.</li>
+            </ul>
+            <div class="note-card">
+              <strong>katalog</strong>
+              <p>semua sesuai gambar.</p>
+            </div>
+          </aside>
+
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+
+      <section class="section split-panels" id="wishlist">
+        <div class="panel reveal">
+          <div class="section-heading compact left-align">
+            <span class="eyebrow">Produk Disukai</span>
+            <h2>Wishlist untuk menyimpan produk favorit.</h2>
+          </div>
+          <div id="wishlistList" class="stack-list"></div>
+        </div>
+
+        <div class="panel reveal" id="cart">
+          <div class="section-heading compact left-align">
+            <span class="eyebrow">Keranjang</span>
+            <h2>Pesanan yang siap dibawa ke checkout.</h2>
+          </div>
+          <div id="cartList" class="stack-list"></div>
+          <div class="cart-summary">
+            <div>
+              <span>Total</span>
+              <strong id="cartTotal">Rp0</strong>
+            </div>
+            <a class="primary-btn block-btn" href="#checkout">Lanjut Checkout</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section checkout reveal" id="checkout">
+        <div class="section-heading compact">
+          <span class="eyebrow">Checkout</span>
+          <h2>Selesaikan pesanan.</h2>
+        </div>
+
+        <div class="checkout-layout">
+          <form class="checkout-form" id="checkoutForm">
+            <label>
+              Nama lengkap
+              <input type="text" name="name" placeholder="Nama pelanggan" required />
+            </label>
+            <label>
+              Nomor WhatsApp
+              <input type="tel" name="phone" placeholder="08xxxxxxxxxx" required />
+            </label>
+            <label>
+              Alamat pengiriman
+              <textarea name="address" rows="4" placeholder="Alamat lengkap" required></textarea>
+            </label>
+            <label>
+              Metode pembayaran
+              <select name="payment" required>
+                <option value="" disabled selected>Pilih metode pembayaran</option>
+                <optgroup label="Tunai">
+                  <option value="COD">COD (Bayar di Tempat)</option>
+                </optgroup>
+                <optgroup label="Transfer Bank">
+                  <option value="BCA">Transfer BCA</option>
+                  <option value="BRI">Transfer BRI</option>
+                  <option value="BNI">Transfer BNI</option>
+                  <option value="Mandiri">Transfer Mandiri</option>
+                </optgroup>
+                <optgroup label="Dompet Digital">
+                  <option value="QRIS">QRIS</option>
+                  <option value="OVO">OVO</option>
+                  <option value="DANA">DANA</option>
+                  <option value="GoPay">GoPay</option>
+                  <option value="ShopeePay">ShopeePay</option>
+                </optgroup>
+                <optgroup label="Lainnya">
+                  <option value="Instagram">Pesan lewat Instagram</option>
+                </optgroup>
+              </select>
+            </label>
+            <button class="primary-btn block-btn" type="submit">Buat Pesanan</button>
+          </form>
+
+          <div class="receipt-panel">
+            <h3>Ringkasan order</h3>
+            <div id="checkoutSummary" class="receipt-list"></div>
+            <p class="receipt-total">Total pesanan: <strong id="checkoutTotal">Rp0</strong></p>
+            <p class="receipt-note">Setelah klik Buat Pesanan, kamu langsung diarahkan ke halaman konfirmasi pembayaran.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SW Harum - Toko tembakau, paket tingwe, dan varian aroma kekinian.</p>
+      <div class="footer-links">
+        <a href="#home">Beranda</a>
+        <a href="products.html">Produk</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="admin-login.html">Admin Login</a>
+      </div>
+    </footer>
+
+    <template id="productTemplate">
+      <article class="product-card reveal">
+        <div class="product-image"></div>
+        <div class="product-content">
+          <div class="product-topline">
+            <span class="badge"></span>
+            <button class="wish-btn" type="button" aria-label="Sukai produk">♡</button>
+          </div>
+          <h3></h3>
+          <p class="product-desc"></p>
+          <div class="product-meta">
+            <span class="price"></span>
+            <span class="stock"></span>
+          </div>
+          <div class="product-actions">
+            <button class="secondary-btn add-cart-btn" type="button">Tambah ke Keranjang</button>
+            <button class="ghost-btn details-btn" type="button">Lihat Detail</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="auth-service.js"></script>
+    <script src="navbar-sync.js"></script>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

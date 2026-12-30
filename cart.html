@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Keranjang belanja SW Harum untuk produk Dewa Bacco." />
+    <title>SW Harum | Keranjang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SW Harum beranda">
+        <span class="brand-mark">SW</span>
+        <span>
+          <strong>SW Harum</strong>
+          <small>Toko Tembakau & Tingwe</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="https://www.instagram.com/berkah_sw_harum?igsh=MTJjZ3NtaHNoenYycg%3D%3D" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="products.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Mode Hangat</button>
+        <a class="primary-btn" href="checkout.html">Checkout Sekarang</a>
+      </div>
+    </header>
+
+    <main class="section page-shell">
+      <section class="section-heading compact">
+        <div>
+          <span class="eyebrow">Keranjang</span>
+          <h1>Pesanan yang siap dilanjutkan.</h1>
+        </div>
+        <p class="page-intro">Atur jumlah item, hapus produk, lalu lanjut ke checkout.</p>
+      </section>
+
+      <section class="split-panels cart-page-layout">
+        <div class="panel reveal">
+          <h2>Daftar Keranjang</h2>
+          <div id="cartList" class="stack-list"></div>
+        </div>
+        <div class="panel reveal">
+          <h2>Ringkasan</h2>
+          <div class="summary-box">
+            <div>
+              <span>Total item</span>
+              <strong id="cartSummary">0 item</strong>
+            </div>
+            <div>
+              <span>Total harga</span>
+              <strong id="cartTotal">Rp0</strong>
+            </div>
+          </div>
+          <a class="primary-btn block-btn" href="checkout.html">Lanjut ke Checkout</a>
+          <a class="secondary-btn block-btn" href="products.html" style="margin-top:0.8rem;">Tambah Produk</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SW Harum - keranjang belanja aktif.</p>
+      <div class="footer-links">
+        <a href="products.html">Produk</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="auth-service.js"></script>
+    <script src="navbar-sync.js"></script>
+    <script src="data.js"></script>
+    <script src="shop.js"></script>
+  </body>
+</html>

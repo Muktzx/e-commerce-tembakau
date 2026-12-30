@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Halaman profil pelanggan SW Harum untuk mengelola detail akun dan melihat riwayat belanja." />
+    <title>SW Harum | Profil Saya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SW Harum beranda">
+        <span class="brand-mark">SW</span>
+        <span>
+          <strong>SW Harum</strong>
+          <small>Profil Pelanggan</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="https://www.instagram.com/berkah_sw_harum?igsh=MTJjZ3NtaHNoenYycg%3D%3D" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="products.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="profile.html" class="active">Profil Saya</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Mode Hangat</button>
+        <button class="primary-btn" id="userLogout" type="button">Keluar</button>
+      </div>
+    </header>
+
+    <main class="section auth-shell admin-dashboard-shell">
+      <section class="section-heading compact left-align">
+        <div>
+          <span class="eyebrow">Akun Pelanggan</span>
+          <h1>Kelola profil dan riwayat belanja Anda.</h1>
+        </div>
+        <span id="accountSummary" class="status-pill">Memuat akun...</span>
+      </section>
+
+      <section class="dashboard-grid">
+        <!-- Panel Profil Kiri -->
+        <article class="panel profile-panel reveal">
+          <div class="profile-hero">
+            <img id="userProfilePreview" class="profile-avatar" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><rect width='100%' height='100%' rx='32' fill='%23d9a441'/><text x='50%' y='54%' text-anchor='middle' font-family='Arial,sans-serif' font-size='74' font-weight='700' fill='%23261910'>U</text></svg>" alt="Foto profil pengguna" />
+            <div>
+              <span id="userProfileBadge" class="status-pill">US</span>
+              <h2 id="profileName">Nama Pengguna</h2>
+              <p class="page-intro" id="profileBio">Belum ada bio singkat.</p>
+            </div>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <span>Role</span>
+              <strong style="text-transform: capitalize;">Pembeli</strong>
+            </div>
+            <div>
+              <span>Sesi Status</span>
+              <strong>Terverifikasi</strong>
+            </div>
+            <div>
+              <span>Aksi Cepat</span>
+              <a class="ghost-btn block-btn" href="products.html">Lanjut Belanja</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Panel Form Edit Kanan -->
+        <article class="panel reveal">
+          <div class="section-heading compact left-align">
+            <div>
+              <span class="eyebrow">Pengaturan Akun</span>
+              <h2>Ubah detail profil pembeli.</h2>
+            </div>
+          </div>
+
+          <form class="checkout-form auth-form settings-form" id="userSettingsForm">
+            <div class="settings-grid">
+              <label>
+                Nama tampilan
+                <input type="text" name="displayName" placeholder="Nama Anda" autocomplete="name" required />
+              </label>
+              <label>
+                Nama pengguna
+                <input type="text" name="username" placeholder="Username login" autocomplete="username" required />
+              </label>
+              <label>
+                Nomor WhatsApp
+                <input type="text" name="phone" placeholder="08xxxxxxxxxx" autocomplete="tel" />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" placeholder="nama@email.com" autocomplete="email" />
+              </label>
+              <label class="full-span">
+                Bio singkat
+                <textarea name="bio" rows="3" placeholder="Tulis bio singkat Anda..."></textarea>
+              </label>
+              <label class="full-span">
+                URL foto profil
+                <input type="url" name="profilePhotoUrl" placeholder="https://..." />
+              </label>
+            </div>
+
+            <label>
+              Unggah foto profil baru
+              <input type="file" name="profilePhotoFile" id="profilePhotoFile" accept="image/*" />
+              <small id="profilePhotoHint" class="page-intro">Belum ada file dipilih.</small>
+            </label>
+
+            <div class="password-section" style="margin-top: 1.5rem;">
+              <div class="section-heading compact left-align">
+                <div>
+                  <span class="eyebrow">Keamanan</span>
+                  <h2>Ganti password lama jika perlu.</h2>
+                </div>
+              </div>
+              <div class="settings-grid">
+                <label>
+                  Password saat ini
+                  <input type="password" name="currentPassword" placeholder="Password lama" autocomplete="current-password" />
+                </label>
+                <label>
+                  Password baru
+                  <input type="password" name="newPassword" placeholder="Minimal 6 karakter" autocomplete="new-password" />
+                </label>
+                <label class="full-span">
+                  Konfirmasi password baru
+                  <input type="password" name="confirmNewPassword" placeholder="Ulangi password baru" autocomplete="new-password" />
+                </label>
+              </div>
+            </div>
+
+            <button class="primary-btn block-btn" type="submit" style="margin-top: 1.5rem;">Simpan Perubahan</button>
+          </form>
+
+          <div id="profileMessage" class="empty-state auth-message">Pengaturan akun Anda disimpan langsung ke database Firebase.</div>
+        </article>
+      </section>
+
+      <!-- Section Riwayat Belanja di Bawah (Lebar Penuh) -->
+      <section class="panel reveal" style="margin-top: 2rem;">
+        <div class="section-heading compact left-align">
+          <div>
+            <span class="eyebrow">Transaksi Anda</span>
+            <h2>Riwayat Belanja & Status Pesanan</h2>
+          </div>
+        </div>
+        
+        <div id="orderHistoryList" class="stack-list">
+          <div class="empty-state">Memuat riwayat transaksi...</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SW Harum - akun dan profil pelanggan resmi.</p>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="products.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+      </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="auth-service.js"></script>
+    <script src="navbar-sync.js"></script>
+    <script src="profile.js"></script>
+  </body>
+</html>

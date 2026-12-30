@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Katalog produk Dewa Bacco - semua varian tersedia dalam satu halaman." />
+    <title>SW Harum | Produk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SW Harum beranda">
+        <span class="brand-mark">SW</span>
+        <span>
+          <strong>SW Harum</strong>
+          <small>Toko Tembakau & Tingwe</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="https://www.instagram.com/berkah_sw_harum?igsh=MTJjZ3NtaHNoenYycg%3D%3D" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="products.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Mode Hangat</button>
+        <a class="primary-btn" href="cart.html">Lihat Keranjang (<span id="cartCount">0</span>)</a>
+      </div>
+    </header>
+
+    <main class="section page-shell">
+      <section class="section-heading compact">
+        <div>
+          <span class="eyebrow">Produk</span>
+          <h1>Semua varian Dewa Bacco yang tersedia.</h1>
+        </div>
+        <p class="page-intro">Cari produk, suka produk favorit, lalu masukkan langsung ke keranjang.</p>
+      </section>
+
+      <section class="toolbar reveal">
+        <label class="searchbox" aria-label="Cari produk">
+          <span>🔎</span>
+          <input id="searchInput" type="search" placeholder="Cari nama varian atau kategori..." />
+        </label>
+        <div class="filter-pills" id="categoryFilters"></div>
+      </section>
+
+      <section class="product-grid page-product-grid" id="productGrid"></section>
+    </main>
+
+    <footer class="footer">
+      <p>SW Harum - katalog produk Dewa Bacco.</p>
+      <div class="footer-links">
+        <a href="index.html">Beranda</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </footer>
+
+    <template id="productTemplate">
+      <article class="product-card reveal">
+        <div class="product-image"></div>
+        <div class="product-content">
+          <div class="product-topline">
+            <span class="badge"></span>
+            <button class="wish-btn" type="button" aria-label="Sukai produk">♡</button>
+          </div>
+          <h3></h3>
+          <p class="product-desc"></p>
+          <div class="product-meta">
+            <span class="price"></span>
+            <span class="stock"></span>
+          </div>
+          <div class="product-actions">
+            <button class="secondary-btn add-cart-btn" type="button">Tambah ke Keranjang</button>
+            <button class="ghost-btn details-btn" type="button">Lihat Detail</button>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="auth-service.js"></script>
+    <script src="navbar-sync.js"></script>
+    <script src="data.js"></script>
+    <script src="shop.js"></script>
+  </body>
+</html>

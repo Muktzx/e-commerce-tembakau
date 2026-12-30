@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Pendaftaran akun pelanggan SW Harum untuk login ke website." />
+    <title>SW Harum | Daftar Akun</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-auth-mode="register">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SW Harum beranda">
+        <span class="brand-mark">SW</span>
+        <span>
+          <strong>SW Harum</strong>
+          <small>Buat Akun Baru</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="products.html">Produk</a>
+        <a href="login.html">Login</a>
+        <a href="admin-login.html">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Mode Hangat</button>
+        <a class="primary-btn" href="login.html">Masuk</a>
+      </div>
+    </header>
+
+    <main class="section auth-shell">
+      <section class="auth-layout">
+        <article class="panel auth-hero reveal">
+          <span class="eyebrow">Daftar</span>
+          <h1 id="authTitle">Buat akun pembeli</h1>
+          <p id="authSubtitle" class="page-intro">Isi nama tampilan, nama pengguna, dan password supaya akun bisa dipakai login nanti.</p>
+          <div class="mini-tags">
+            <span>Nama tersimpan di Firestore</span>
+            <span>Password di-hash</span>
+            <span>Login pakai nama pengguna</span>
+          </div>
+          <div class="note-card">
+            <strong>Setelah daftar, login pakai nama pengguna yang sama.</strong>
+            <p class="page-intro">Kalau sudah punya akun, langsung masuk ke halaman login.</p>
+          </div>
+          <div class="auth-switch">
+            <a class="secondary-btn" href="login.html">Sudah Punya Akun</a>
+            <a class="ghost-btn" href="admin-login.html">Login Admin</a>
+          </div>
+        </article>
+
+        <section class="panel auth-card reveal">
+          <div class="section-heading compact left-align">
+            <div>
+              <span class="eyebrow">Registrasi</span>
+              <h2>Lengkapi data akun baru.</h2>
+            </div>
+            <span id="authStatusLabel" class="status-pill">Registrasi akun</span>
+          </div>
+
+          <form class="checkout-form auth-form" id="authForm">
+            <label>
+              Nama tampilan
+              <input type="text" name="displayName" placeholder="Nama yang tampil di akun" autocomplete="name" required />
+            </label>
+            <label>
+              Nama pengguna
+              <input type="text" name="username" placeholder="misal: bacco store" autocomplete="username" required />
+            </label>
+            <label>
+              Nomor WhatsApp atau email
+              <input type="text" name="phone" placeholder="Opsional" autocomplete="tel" />
+            </label>
+            <label>
+              Apakah Anda telah berumur 21 tahun ke atas?
+              <select name="ageVerification" required>
+                <option value="" disabled selected>-- Pilih Jawaban --</option>
+                <option value="yes">Iya</option>
+                <option value="no">Tidak</option>
+              </select>
+            </label>
+            <label>
+              Password
+              <div class="inline-field">
+                <input type="password" name="password" id="password" placeholder="Minimal 6 karakter" autocomplete="new-password" required />
+                <button class="ghost-btn inline-toggle" id="passwordToggle" type="button">Tampilkan</button>
+              </div>
+            </label>
+            <label>
+              Konfirmasi password
+              <div class="inline-field">
+                <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Ulangi password" autocomplete="new-password" required />
+                <button class="ghost-btn inline-toggle" id="confirmPasswordToggle" type="button">Tampilkan</button>
+              </div>
+            </label>
+            <button class="primary-btn block-btn" type="submit">Daftar Akun</button>
+          </form>
+
+          <div id="authMessage" class="empty-state auth-message">Buat akun dulu sebelum login.</div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SW Harum - registrasi pelanggan.</p>
+      <div class="footer-links">
+        <a href="login.html">Login</a>
+        <a href="admin-login.html">Admin</a>
+      </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="auth-service.js"></script>
+    <script src="navbar-sync.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Halaman login pelanggan SW Harum untuk masuk ke akun yang sudah terdaftar." />
+    <title>SW Harum | Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-auth-mode="login">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SW Harum beranda">
+        <span class="brand-mark">SW</span>
+        <span>
+          <strong>SW Harum</strong>
+          <small>Akses Akun</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="products.html">Produk</a>
+        <a href="register.html">Daftar</a>
+        <a href="admin-login.html">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Mode Hangat</button>
+        <a class="primary-btn" href="register.html">Daftar Akun</a>
+      </div>
+    </header>
+
+    <main class="section auth-shell">
+      <section class="auth-layout">
+        <article class="panel auth-hero reveal">
+          <span class="eyebrow">Login Pembeli</span>
+          <h1 id="authTitle">Login pelanggan</h1>
+          <p id="authSubtitle" class="page-intro">Masuk dengan nama pengguna dan password yang sudah tersimpan di Firestore.</p>
+          <div class="mini-tags">
+            <span>Akun tersimpan di database</span>
+            <span>Password di-hash</span>
+            <span>Session tersimpan lokal</span>
+          </div>
+          <div class="note-card">
+            <strong>Belum punya akun?</strong>
+            <p class="page-intro">Langsung daftar dulu, lalu login memakai nama pengguna yang sama.</p>
+          </div>
+          <div class="auth-switch">
+            <a class="secondary-btn" href="register.html">Buat Akun Baru</a>
+            <a class="ghost-btn" href="admin-login.html">Login Admin</a>
+          </div>
+        </article>
+
+        <section class="panel auth-card reveal">
+          <div class="section-heading compact left-align">
+            <div>
+              <span class="eyebrow">Masuk</span>
+              <h2>Gunakan akun yang sudah terdaftar.</h2>
+            </div>
+            <span id="authStatusLabel" class="status-pill">Login user</span>
+          </div>
+
+          <form class="checkout-form auth-form" id="authForm">
+            <label>
+              Nama pengguna
+              <input type="text" name="username" placeholder="misal: dewa bacco" autocomplete="username" required />
+            </label>
+            <label>
+              Password
+              <div class="inline-field">
+                <input type="password" name="password" id="password" placeholder="Masukkan password" autocomplete="current-password" required />
+                <button class="ghost-btn inline-toggle" id="passwordToggle" type="button">Tampilkan</button>
+              </div>
+            </label>
+            <button class="primary-btn block-btn" type="submit">Masuk</button>
+          </form>
+
+          <div id="authMessage" class="empty-state auth-message">Masuk dengan nama pengguna yang sudah kamu daftarkan.</div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SW Harum - login pelanggan.</p>
+      <div class="footer-links">
+        <a href="register.html">Daftar</a>
+        <a href="admin-login.html">Admin</a>
+      </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="auth-service.js"></script>
+    <script src="navbar-sync.js"></script>
+    <script src="auth.js"></script>
+  </body>
+</html>

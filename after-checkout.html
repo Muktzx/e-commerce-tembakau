@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Konfirmasi pembayaran dan notifikasi pemesanan berhasil SW Harum." />
+    <title>SW Harum | Pesanan Berhasil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SW Harum beranda">
+        <span class="brand-mark">SW</span>
+        <span>
+          <strong>SW Harum</strong>
+          <small>Konfirmasi Pesanan</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="https://www.instagram.com/berkah_sw_harum?igsh=MTJjZ3NtaHNoenYycg%3D%3D" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="products.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="checkout.html">Checkout</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Mode Hangat</button>
+        <a class="primary-btn" href="index.html#products">Belanja Lagi</a>
+      </div>
+    </header>
+
+    <main class="section page-shell">
+      <section class="section-heading compact reveal">
+        <div>
+          <span class="eyebrow">Checkout Berhasil</span>
+          <h1>Pemesanan kamu sudah berhasil diproses.</h1>
+        </div>
+        <p class="page-intro">Silakan lanjutkan pembayaran sesuai metode yang dipilih. Simpan detail ini sebagai bukti konfirmasi.</p>
+      </section>
+
+      <section class="checkout-layout checkout-page-layout reveal">
+        <article class="panel confirmation-panel">
+          <span class="status-pill confirmation-badge">Pembayaran Terkonfirmasi</span>
+          <h2 class="confirmation-title">Terima kasih, pesanan kamu sudah masuk.</h2>
+          <p class="page-intro">Tim kami akan memverifikasi pembayaran dan memproses pengiriman secepatnya.</p>
+
+          <div class="summary-box confirmation-grid">
+            <div>
+              <span>ID Pesanan</span>
+              <strong id="orderId">-</strong>
+            </div>
+            <div>
+              <span>Nama Pemesan</span>
+              <strong id="customerName">-</strong>
+            </div>
+            <div>
+              <span>Metode Pembayaran</span>
+              <strong id="paymentMethod">-</strong>
+            </div>
+            <div>
+              <span>Total Pembayaran</span>
+              <strong id="orderTotal">Rp0</strong>
+            </div>
+            <div>
+              <span>Jumlah Item</span>
+              <strong id="orderItems">0 item</strong>
+            </div>
+            <div>
+              <span>Waktu Pesanan</span>
+              <strong id="orderTime">-</strong>
+            </div>
+          </div>
+
+          <div class="product-actions">
+            <a class="secondary-btn" href="checkout.html">Kembali ke Checkout</a>
+            <a class="primary-btn" href="index.html">Kembali ke Beranda</a>
+          </div>
+        </article>
+
+        <aside class="receipt-panel">
+          <h3>Notifikasi Pesanan</h3>
+          <div class="receipt-list">
+            <div class="receipt-item">
+              <div>
+                <strong>Status Pesanan</strong>
+                <span>Berhasil</span>
+              </div>
+              <span>OK</span>
+            </div>
+            <div class="receipt-item">
+              <div>
+                <strong>Status Pembayaran</strong>
+                <span>Menunggu verifikasi admin</span>
+              </div>
+              <span>Pending</span>
+            </div>
+          </div>
+          <p class="receipt-note">Jika kamu sudah transfer, kirim bukti pembayaran ke WhatsApp admin agar proses lebih cepat.</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SW Harum - konfirmasi pembayaran dan status pemesanan.</p>
+      <div class="footer-links">
+        <a href="products.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="auth-service.js"></script>
+    <script src="navbar-sync.js"></script>
+    <script>
+      function loadState(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveState(key, value) {
+        localStorage.setItem(key, JSON.stringify(value));
+      }
+
+      function formatCurrency(value) {
+        return new Intl.NumberFormat("id-ID", {
+          style: "currency",
+          currency: "IDR",
+          maximumFractionDigits: 0,
+        }).format(Number(value) || 0);
+      }
+
+      function applyTheme() {
+        const theme = loadState("theme", "dark");
+        document.body.classList.toggle("light", theme === "light");
+        const themeToggle = document.getElementById("themeToggle");
+        if (themeToggle) {
+          themeToggle.textContent = theme === "light" ? "Mode Gelap" : "Mode Hangat";
+        }
+      }
+
+      function bindThemeToggle() {
+        const themeToggle = document.getElementById("themeToggle");
+        if (!themeToggle) return;
+
+        themeToggle.addEventListener("click", () => {
+          const current = loadState("theme", "dark");
+          const nextTheme = current === "light" ? "dark" : "light";
+          saveState("theme", nextTheme);
+          applyTheme();
+        });
+      }
+
+      function renderOrderData() {
+        const raw = sessionStorage.getItem("lastCheckout");
+        let data = null;
+        try {
+          data = raw ? JSON.parse(raw) : null;
+        } catch {
+          data = null;
+        }
+
+        const fallback = {
+          orderId: "-",
+          name: "Pelanggan",
+          payment: "Belum dipilih",
+          total: 0,
+          itemCount: 0,
+          createdAt: new Date().toISOString(),
+        };
+
+        const order = data && typeof data === "object" ? { ...fallback, ...data } : fallback;
+
+        document.getElementById("orderId").textContent = order.orderId;
+        document.getElementById("customerName").textContent = order.name;
+        document.getElementById("paymentMethod").textContent = order.payment;
+        document.getElementById("orderTotal").textContent = formatCurrency(order.total);
+        document.getElementById("orderItems").textContent = `${Number(order.itemCount) || 0} item`;
+        document.getElementById("orderTime").textContent = new Date(order.createdAt).toLocaleString("id-ID");
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        applyTheme();
+        bindThemeToggle();
+        renderOrderData();
+      });
+    </script>
+  </body>
+</html>

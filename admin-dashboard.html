@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dashboard admin untuk mengganti foto profil dan mengatur pengaturan akun admin." />
+    <title>SW Harum | Dashboard Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body data-admin-dashboard="true">
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SW Harum beranda">
+        <span class="brand-mark">SW</span>
+        <span>
+          <strong>SW Harum</strong>
+          <small>Dashboard Admin</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="products.html">Produk</a>
+        <a href="admin.html">Kelola Produk</a>
+        <a href="admin-login.html">Login</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Mode Hangat</button>
+        <button class="primary-btn" id="adminLogout" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="section auth-shell admin-dashboard-shell">
+      <section class="section-heading compact left-align">
+        <div>
+          <span class="eyebrow">Admin</span>
+          <h1>Kelola profil, foto, dan setting admin.</h1>
+        </div>
+        <span id="accountSummary" class="status-pill">Memuat akun...</span>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel profile-panel reveal">
+          <div class="profile-hero">
+            <img id="adminProfilePreview" class="profile-avatar" alt="Foto profil admin" />
+            <div>
+              <span id="adminProfileBadge" class="status-pill">AD</span>
+              <h2 id="profileName">Admin Panel</h2>
+              <p class="page-intro">Foto profil, nama tampilan, dan setting admin disimpan langsung ke Firestore.</p>
+            </div>
+          </div>
+          <div class="summary-grid">
+            <div>
+              <span>Role</span>
+              <strong>Admin</strong>
+            </div>
+            <div>
+              <span>Status</span>
+              <strong>Aktif</strong>
+            </div>
+            <div>
+              <span>Aksi cepat</span>
+              <button class="ghost-btn block-btn" id="openProductAdmin" type="button">Kelola produk</button>
+            </div>
+          </div>
+          <div class="auth-switch">
+            <a class="secondary-btn" href="admin.html">Buka CRUD Produk</a>
+            <a class="ghost-btn" href="login.html">Login User</a>
+          </div>
+        </article>
+
+        <article class="panel reveal">
+          <div class="section-heading compact left-align">
+            <div>
+              <span class="eyebrow">Pengaturan</span>
+              <h2>Ubah profil dan password admin.</h2>
+            </div>
+          </div>
+
+          <form class="checkout-form auth-form settings-form" id="adminSettingsForm">
+            <div class="settings-grid">
+              <label>
+                Nama tampilan
+                <input type="text" name="displayName" placeholder="Nama admin" autocomplete="name" required />
+              </label>
+              <label>
+                Nama pengguna
+                <input type="text" name="username" placeholder="Nama login" autocomplete="username" required />
+              </label>
+              <label>
+                Nomor WhatsApp
+                <input type="text" name="phone" placeholder="08xxxxxxxxxx" autocomplete="tel" />
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" placeholder="admin@toko.com" autocomplete="email" />
+              </label>
+              <label class="full-span">
+                Nama toko
+                <input type="text" name="shopName" placeholder="Nama toko / brand" />
+              </label>
+              <label class="full-span">
+                Bio admin
+                <textarea name="bio" rows="4" placeholder="Deskripsi singkat admin atau toko"></textarea>
+              </label>
+              <label>
+                Tema dashboard
+                <select name="dashboardTheme">
+                  <option value="dark">Gelap</option>
+                  <option value="light">Terang</option>
+                </select>
+              </label>
+              <label>
+                URL foto profil
+                <input type="url" name="profilePhotoUrl" placeholder="https://..." />
+              </label>
+            </div>
+
+            <label>
+              Upload foto profil
+              <input type="file" name="profilePhotoFile" id="profilePhotoFile" accept="image/*" />
+              <small id="profilePhotoHint" class="page-intro">Belum ada file dipilih.</small>
+            </label>
+
+            <div class="password-section">
+              <div class="section-heading compact left-align">
+                <div>
+                  <span class="eyebrow">Password</span>
+                  <h2>Ganti password admin bila perlu.</h2>
+                </div>
+              </div>
+              <div class="settings-grid">
+                <label>
+                  Password saat ini
+                  <input type="password" name="currentPassword" placeholder="Password lama" autocomplete="current-password" />
+                </label>
+                <label>
+                  Password baru
+                  <input type="password" name="newPassword" placeholder="Password baru" autocomplete="new-password" />
+                </label>
+                <label class="full-span">
+                  Konfirmasi password baru
+                  <input type="password" name="confirmNewPassword" placeholder="Ulangi password baru" autocomplete="new-password" />
+                </label>
+              </div>
+            </div>
+
+            <button class="primary-btn block-btn" type="submit">Simpan Pengaturan</button>
+          </form>
+
+          <div id="adminDashboardMessage" class="empty-state auth-message">Pengaturan admin akan disimpan ke Firestore.</div>
+        </article>
+      </section>
+
+      <!-- Section Pesanan Masuk Pelanggan (Lebar Penuh) -->
+      <section class="panel reveal" style="margin-top: 2rem;">
+        <div class="section-heading compact left-align" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+          <div>
+            <span class="eyebrow">Manajemen Transaksi</span>
+            <h2>Daftar Pesanan Pelanggan (Orders)</h2>
+          </div>
+          <button class="ghost-btn" id="refreshOrdersBtn" type="button">🔄 Muat Ulang Pesanan</button>
+        </div>
+        
+        <div id="adminOrdersList" class="stack-list">
+          <div class="empty-state">Memuat daftar pesanan...</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SW Harum - dashboard pengaturan admin.</p>
+      <div class="footer-links">
+        <a href="admin.html">Kelola Produk</a>
+        <a href="admin-login.html">Login Admin</a>
+      </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="auth-service.js"></script>
+    <script src="navbar-sync.js"></script>
+    <script src="admin-dashboard.js"></script>
+  </body>
+</html>

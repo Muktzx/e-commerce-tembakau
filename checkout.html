@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Checkout SW Harum dengan banyak metode pembayaran." />
+    <title>SW Harum | Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SW Harum beranda">
+        <span class="brand-mark">SW</span>
+        <span>
+          <strong>SW Harum</strong>
+          <small>Toko Tembakau & Tingwe</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="https://www.instagram.com/berkah_sw_harum?igsh=MTJjZ3NtaHNoenYycg%3D%3D" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="products.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Mode Hangat</button>
+        <a class="primary-btn" href="products.html">Kembali ke Produk</a>
+      </div>
+    </header>
+
+    <main class="section page-shell">
+      <section class="section-heading compact">
+        <div>
+          <span class="eyebrow">Checkout</span>
+          <h1>Selesaikan pesanan dengan metode pembayaran yang fleksibel.</h1>
+        </div>
+        <p class="page-intro">Ringkasan pesanan diambil dari keranjang lalu diarahkan ke halaman konfirmasi pesanan berhasil.</p>
+      </section>
+
+      <section class="checkout-layout checkout-page-layout">
+        <form class="checkout-form reveal" id="checkoutForm">
+          <label>
+            Nama lengkap
+            <input type="text" name="name" placeholder="Nama pelanggan" required />
+          </label>
+          <label>
+            Nomor WhatsApp
+            <input type="tel" name="phone" placeholder="08xxxxxxxxxx" required />
+          </label>
+          <label>
+            Alamat pengiriman
+            <textarea name="address" rows="4" placeholder="Alamat lengkap" required></textarea>
+          </label>
+          <label>
+            Metode pembayaran
+            <select name="payment" required>
+              <option value="" disabled selected>Pilih metode pembayaran</option>
+              <optgroup label="Tunai">
+                <option value="COD">COD (Bayar di Tempat)</option>
+              </optgroup>
+              <optgroup label="Transfer Bank">
+                <option value="BCA">Transfer BCA</option>
+                <option value="BRI">Transfer BRI</option>
+                <option value="BNI">Transfer BNI</option>
+                <option value="Mandiri">Transfer Mandiri</option>
+              </optgroup>
+              <optgroup label="Dompet Digital">
+                <option value="QRIS">QRIS</option>
+                <option value="OVO">OVO</option>
+                <option value="DANA">DANA</option>
+                <option value="GoPay">GoPay</option>
+                <option value="ShopeePay">ShopeePay</option>
+              </optgroup>
+              <optgroup label="Lainnya">
+                <option value="Instagram">Pesan lewat Instagram</option>
+              </optgroup>
+            </select>
+          </label>
+          <button class="primary-btn block-btn" type="submit">Buat Pesanan</button>
+        </form>
+
+        <div class="receipt-panel reveal">
+          <h2>Ringkasan Pesanan</h2>
+          <div id="checkoutSummary" class="receipt-list"></div>
+          <p class="receipt-total">Total pesanan: <strong id="checkoutTotal">Rp0</strong></p>
+          <p class="receipt-note">Setelah klik Buat Pesanan, kamu langsung diarahkan ke halaman konfirmasi pembayaran.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SW Harum - checkout pesanan.</p>
+      <div class="footer-links">
+        <a href="products.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="admin.html">Admin</a>
+      </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="auth-service.js"></script>
+    <script src="navbar-sync.js"></script>
+    <script src="data.js"></script>
+    <script src="shop.js"></script>
+  </body>
+</html>

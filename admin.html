@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Dashboard admin SW Harum untuk mengelola produk Firebase." />
+    <title>SW Harum | Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:wght@600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="noise"></div>
+
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="SW Harum beranda">
+        <span class="brand-mark">SW</span>
+        <span>
+          <strong>SW Harum</strong>
+          <small>Dashboard Admin</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="index.html">Beranda</a>
+        <a href="products.html">Produk</a>
+        <a href="cart.html">Keranjang</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button">Mode terang</button>
+        <button class="primary-btn" id="refreshProducts" type="button">Muat Ulang</button>
+      </div>
+    </header>
+
+    <main class="section page-shell admin-shell">
+      <section class="section-heading compact">
+        <div>
+          <span class="eyebrow">Admin</span>
+          <h1>Tambah, ubah, dan hapus produk dari satu halaman.</h1>
+        </div>
+        <p class="page-intro">Isi Firebase config di firebase-config.js, lalu kelola produk tanpa edit file halaman lagi.</p>
+      </section>
+
+      <section class="admin-grid">
+        <form class="checkout-form admin-form reveal" id="productForm">
+          <input type="hidden" name="id" id="productId" />
+          <label>
+            Nama produk
+            <input type="text" name="name" placeholder="Dewa Bacco Mild" required />
+          </label>
+          <label>
+            Kategori
+            <input type="text" name="category" placeholder="Aneka Rasa" required />
+          </label>
+          <label>
+            Harga
+            <input type="text" name="price" placeholder="13000" inputmode="numeric" autocomplete="off" required />
+          </label>
+          <label>
+            Stok / status
+            <input type="text" name="stock" placeholder="Ready" required />
+          </label>
+          <label>
+            Deskripsi
+            <textarea name="description" rows="4" placeholder="Deskripsi produk" required></textarea>
+          </label>
+          <label>
+            Gambar produk
+            <input type="file" name="imageFile" accept="image/*" />
+          </label>
+          <label>
+            Atau URL gambar
+            <input type="url" name="imageUrl" placeholder="https://..." />
+          </label>
+          <button class="primary-btn block-btn" type="submit">Simpan Produk</button>
+          <button class="ghost-btn block-btn" type="button" id="deleteCurrentProduct" hidden>Hapus Produk Ini</button>
+          <button class="secondary-btn block-btn" type="button" id="resetForm">Reset Form</button>
+        </form>
+
+        <div class="panel reveal">
+          <h2>Daftar Produk Firebase</h2>
+          <p class="page-intro">Klik edit untuk memuat data ke form, atau hapus jika tidak dipakai.</p>
+          <div id="adminMessage" class="empty-state">Hubungkan Firebase untuk mulai mengelola produk.</div>
+          <div id="adminList" class="stack-list admin-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>SW Harum - dashboard admin produk.</p>
+      <div class="footer-links">
+        <a href="products.html">Produk</a>
+        <a href="checkout.html">Checkout</a>
+      </div>
+    </footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="firebase-service.js"></script>
+    <script src="auth-service.js"></script>
+    <script src="navbar-sync.js"></script>
+    <script src="data.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

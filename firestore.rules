@@ -1,0 +1,45 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /products/{productId} {
+      allow read: if true;
+
+      // Demo mode: tanpa login admin, tapi tetap ada validasi field
+      allow create, update: if
+        request.resource.data.name is string &&
+        request.resource.data.category is string &&
+        request.resource.data.price is number &&
+        request.resource.data.stock is string &&
+        request.resource.data.description is string &&
+        request.resource.data.image is string;
+
+      allow delete: if true;
+    }
+
+    match /authUsers/{accountId} {
+      allow read: if true;
+
+      allow create, update: if
+        request.resource.data.displayName is string &&
+        request.resource.data.username is string &&
+        request.resource.data.usernameKey is string &&
+        request.resource.data.role is string &&
+        request.resource.data.passwordHash is string &&
+        request.resource.data.passwordSalt is string &&
+        request.resource.data.dashboardTheme is string &&
+        request.resource.data.profilePhotoUrl is string;
+
+      allow delete: if true;
+    }
+
+    // Aturan untuk menyimpan pesanan pembeli (orders)
+    match /orders/{orderId} {
+      allow read, write: if true;
+    }
+
+    // Selain products ditutup
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

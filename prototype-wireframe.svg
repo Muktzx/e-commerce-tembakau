@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="700" viewBox="0 0 2000 700">
+  <style>
+    .bg { fill: #f6f7fb }
+    .panel { fill: #ffffff; stroke: #e1e6f0; stroke-width: 1.5; rx: 12; ry: 12 }
+    .header { fill: #2b2f4a; font-family: 'Manrope', Arial, sans-serif; font-weight:700; fill:#111827 }
+    .muted { fill: #6b7280; font-size:14px }
+    .title { font-size:18px; font-weight:700; fill:#0f172a }
+    .box { fill:#eef2ff; stroke:#e0e7ff; rx:6; ry:6 }
+    .small { font-size:12px; fill:#4b5563 }
+  </style>
+
+  <rect width="100%" height="100%" class="bg"/>
+
+  <!-- Home -->
+  <g transform="translate(20,20)">
+    <rect width="300" height="640" class="panel"/>
+    <text x="20" y="36" class="title">Home</text>
+    <rect x="20" y="60" width="260" height="120" class="box"/>
+    <text x="28" y="88" class="small">Hero / Promo banner</text>
+
+    <text x="20" y="200" class="muted">Kategori unggulan</text>
+    <g transform="translate(20,220)">
+      <rect x="0" y="0" width="80" height="80" class="box"/>
+      <rect x="100" y="0" width="80" height="80" class="box"/>
+      <rect x="200" y="0" width="80" height="80" class="box"/>
+    </g>
+
+    <text x="20" y="330" class="muted">Produk populer</text>
+    <g transform="translate(20,350)">
+      <rect x="0" y="0" width="120" height="90" class="box"/>
+      <rect x="140" y="0" width="120" height="90" class="box"/>
+      <rect x="280" y="0" width="120" height="90" class="box"/>
+    </g>
+  </g>
+
+  <!-- Products -->
+  <g transform="translate(350,20)">
+    <rect width="300" height="640" class="panel"/>
+    <text x="20" y="36" class="title">Products</text>
+    <rect x="20" y="60" width="260" height="36" rx="6" ry="6" class="box"/>
+    <text x="28" y="84" class="small">Search & Filters</text>
+
+    <g transform="translate(20,110)">
+      <rect x="0" y="0" width="120" height="90" class="box"/>
+      <rect x="140" y="0" width="120" height="90" class="box"/>
+      <rect x="0" y="110" width="120" height="90" class="box"/>
+      <rect x="140" y="110" width="120" height="90" class="box"/>
+    </g>
+  </g>
+
+  <!-- Detail -->
+  <g transform="translate(680,20)">
+    <rect width="300" height="640" class="panel"/>
+    <text x="20" y="36" class="title">Product Detail</text>
+    <rect x="20" y="60" width="140" height="140" class="box"/>
+    <rect x="180" y="60" width="100" height="28" rx="6" ry="6" class="box"/>
+    <text x="180" y="98" class="small">Nama produk</text>
+    <rect x="180" y="110" width="100" height="40" class="box"/>
+    <text x="180" y="136" class="small">Harga • Stok</text>
+    <rect x="20" y="220" width="260" height="140" class="box"/>
+    <text x="28" y="244" class="small">Deskripsi produk dan info varian</text>
+
+    <rect x="20" y="380" width="120" height="36" rx="6" ry="6" style="fill:#111827;"/>
+    <text x="40" y="406" style="fill:#fff; font-size:13px">Tambah ke Keranjang</text>
+  </g>
+
+  <!-- Cart -->
+  <g transform="translate(1010,20)">
+    <rect width="300" height="640" class="panel"/>
+    <text x="20" y="36" class="title">Cart</text>
+    <g transform="translate(20,60)">
+      <rect x="0" y="0" width="260" height="64" class="box"/>
+      <text x="8" y="28" class="small">Produk A • 2 x Rp13.000</text>
+      <rect x="0" y="80" width="260" height="64" class="box"/>
+      <text x="8" y="108" class="small">Produk B • 1 x Rp13.000</text>
+    </g>
+    <rect x="20" y="460" width="260" height="64" rx="8" ry="8" style="fill:#111827;"/>
+    <text x="120" y="500" style="fill:#fff; font-size:14px; text-anchor:middle">Lanjutkan ke Checkout</text>
+  </g>
+
+  <!-- Checkout -->
+  <g transform="translate(1340,20)">
+    <rect width="300" height="640" class="panel"/>
+    <text x="20" y="36" class="title">Checkout</text>
+    <g transform="translate(20,60)">
+      <rect x="0" y="0" width="260" height="36" class="box"/>
+      <text x="8" y="24" class="small">Nama pelanggan</text>
+      <rect x="0" y="56" width="260" height="36" class="box"/>
+      <text x="8" y="80" class="small">Nomor WA</text>
+      <rect x="0" y="112" width="260" height="60" class="box"/>
+      <text x="8" y="140" class="small">Alamat pengiriman</text>
+      <rect x="0" y="184" width="260" height="36" class="box"/>
+      <text x="8" y="208" class="small">Metode pembayaran</text>
+      <rect x="0" y="240" width="260" height="40" rx="6" ry="6" style="fill:#111827;"/>
+      <text x="130" y="268" style="fill:#fff; font-size:13px; text-anchor:middle">Buat Pesanan</text>
+    </g>
+  </g>
+
+  <!-- Admin -->
+  <g transform="translate(20,380)">
+    <rect width="300" height="280" class="panel"/>
+    <text x="20" y="412" class="title">Admin</text>
+    <rect x="20" y="436" width="260" height="28" class="box"/>
+    <text x="28" y="456" class="small">Form tambah/ubah produk</text>
+    <rect x="20" y="470" width="120" height="36" rx="6" ry="6" style="fill:#111827;"/>
+    <text x="80" y="495" style="fill:#fff; font-size:13px; text-anchor:middle">Simpan</text>
+  </g>
+
+  <text x="20" y="690" class="small">Prototype wireframe: Home • Products • Detail • Cart • Checkout • Admin</text>
+</svg>

@@ -1,0 +1,25 @@
+# Firebase cache & logs
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Dependencies & OS files
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Environment / local secrets
+.env
+.env.local
+
+# Non-web scratch & temporary report files
+scratch/
+extracted_assets/
+wingo_assets.zip
+download (3).jpg
+visualize_crops.jpg
+generate_docx.py
+extracted_laporan_content.txt
+extracted_Laporan_UTS_dan_UAS_ECommerce_SW_Harum.docx.txt
+*.docx
